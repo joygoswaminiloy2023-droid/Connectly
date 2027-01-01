@@ -1,0 +1,23 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 16px; background: #090d1a; color: #e8eaf6; font: 14px/1.4 "Segoe UI", system-ui, sans-serif; color-scheme: dark; }
+h1 { font-size: 18px; margin: 0 8px 0 0; } h1 span { color: #a78bfa; } h2 { font-size: 15px; }
+button { cursor: pointer; border: 1px solid #2a3150; background: #141a2e; color: inherit; border-radius: 8px; padding: 6px 12px; font: inherit; }
+button:hover { border-color: #8b5cf6; } button.primary { background: #8b5cf6; border-color: #8b5cf6; color: #fff; }
+input:not([type=checkbox]):not([type=range]) { display: block; width: 100%; margin-top: 4px; background: #0d1224; color: inherit; border: 1px solid #2a3150; border-radius: 8px; padding: 7px; font: inherit; }
+label { display: block; margin: 8px 0; } label.check { display: flex; gap: 6px; align-items: center; margin: 4px 0; cursor: pointer; }
+fieldset { border: 1px solid #2a3150; border-radius: 8px; }
+summary { cursor: pointer; margin: 8px 0; color: #c4b5fd; }
+[hidden] { display: none !important; }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .grow { flex: 1; } .center { justify-content: center; }
+.muted { color: #8b93b5; font-size: 12px; } .error { color: #fda4af; }
+main { display: grid; grid-template-columns: 1fr 280px; gap: 16px; }
+@media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+.week, .grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.week { text-align: center; color: #8b93b5; margin-bottom: 4px; }
+.cell { min-height: 86px; display: flex; flex-direction: column; gap: 2px; align-items: stretch; text-align: left; padding: 4px; overflow: hidden; }
+.cell.other { opacity: .4; } .cell.today span { color: #a78bfa; font-weight: 700; } .cell.selected { border-color: #8b5cf6; background: #1d1840; }
+.cell em { font-style: normal; font-size: 11px; background: #5b21b6; border-radius: 4px; padding: 1px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell em.personal { background: #0f766e; }
+article { border: 1px solid #2a3150; border-radius: 12px; padding: 10px; margin-bottom: 8px; background: #11172a; }
+.alarm { text-align: center; } .alarm .bell { font-size: 56px; animation: shake .5s infinite alternate; }
+@keyframes shake { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }

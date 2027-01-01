@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Connectly Calendar</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+  <header class="row">
+    <h1>connectly<span>.</span> calendar</h1>
+    <button id="today">Today</button><button id="prev" aria-label="Previous month">‹</button><strong id="month"></strong><button id="next" aria-label="Next month">›</button>
+    <span class="grow"></span>
+    <button id="schedule" class="primary">Schedule meeting</button>
+  </header>
+  <p id="status" class="muted" role="status"></p>
+  <main>
+    <section>
+      <div class="week"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div id="grid" class="grid"></div>
+    </section>
+    <aside>
+      <h2 id="dayTitle"></h2>
+      <div id="day"></div>
+      <details><summary>Add my own reminder</summary>
+        <form id="add">
+          <label>Title<input name="title" required maxlength="100"></label>
+          <label>Date and time<input name="when" type="datetime-local" required></label>
+          <label>Note<input name="note" maxlength="300"></label>
+          <button class="primary">Add reminder</button>
+        </form>
+      </details>
+      <details><summary>Settings</summary>
+        <form id="settings">
+          <label>Connectly address<input name="url" type="url" required></label>
+          <fieldset><legend>Remind me about meetings</legend><div id="defaults"></div></fieldset>
+          <label class="check"><input name="sound" type="checkbox"> Ring an alarm window</label>
+          <label>Volume<input name="volume" type="range" min="0" max="1" step="0.1"></label>
+          <div class="row"><button class="primary">Save</button><button type="button" id="test">Test sound</button></div>
+        </form>
+      </details>
+    </aside>
+  </main>
+  <script type="module" src="calendar.js"></script>
+</body></html>
