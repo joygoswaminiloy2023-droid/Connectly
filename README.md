@@ -5,6 +5,7 @@
 <p align="center">
   <a href="https://connectly-omega.vercel.app"><b>🚀 Live demo</b></a> ·
   <a href="#-features">Features</a> ·
+  <a href="#%EF%B8%8F-how-it-compares">Compare</a> ·
   <a href="#-run-locally">Run locally</a> ·
   <a href="#-deploy-on-vercel">Deploy</a>
 </p>
@@ -16,6 +17,15 @@
   <img src="https://img.shields.io/badge/LiveKit-WebRTC-8b5cf6" alt="LiveKit">
   <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
 </p>
+
+## 🎯 The problem it solves
+
+| The problem | What Connectly does |
+|---|---|
+| ⏱️ Free plans cut group calls off mid-discussion | The app sets no per-meeting timer |
+| 🧩 Whiteboard, notes, calendar and recorder live in separate apps | All of them sit beside the call |
+| ✍️ Someone has to stop listening to take minutes | The AI assistant transcribes and writes them |
+| 🔗 Meeting links and schedules get lost in chats | Scheduling, invitations, reminders and history in one place |
 
 ## 🌐 Live demo
 
@@ -36,7 +46,26 @@
 | 🤖 **AI assistant** | Transcription and minutes, with your choice of Groq or Gemini |
 | 📅 **Scheduling** | Agenda, invitees, calendar export and a reminder extension |
 | 📝 **Notes and history** | Private notepad, saved notes, PDF downloads, deletable ended meetings |
+| 🖼️ **Backgrounds** | Virtual backgrounds inside the meeting |
+| ⏺️ **Screen recorder** | Record and save without another app |
 | 🛡️ **Accounts** | Google sign-in, profile, dashboard and admin panel |
+
+## ⚖️ How it compares
+
+| Free plan | **Connectly** | Zoom Basic | Google Meet | Microsoft Teams |
+|---|---|---|---|---|
+| Group meeting limit | **No app timer** ¹ | 40 min | 60 min | 60 min |
+| People at once | Up to 100 ¹ | 100 | 100 | 100 |
+| AI meeting notes | **Yes** ² | 3 summaries a month | Not included | Not included |
+| Recording | Screen recorder | On your computer | Not included | Not included |
+| Host it yourself | **Yes** | No | No | No |
+
+¹ On LiveKit Cloud's free plan, all meetings share 5,000 participant-minutes a month and 100 simultaneous connections. Six people get about 13 hours a month.<br>
+² Needs your own Groq or Gemini API key, within that provider's limits.
+
+<sub>Free plan limits checked in January 2027. They change, so check each provider.</sub>
+
+**Where the others are stronger:** they are mature products with native mobile apps, large-scale infrastructure and dedicated support. Connectly is a good fit for students, small teams and anyone who wants to run their own meeting app.
 
 ## 🔄 How a meeting works
 
