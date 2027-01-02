@@ -17,6 +17,16 @@
   <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
 </p>
 
+## 🌐 Live demo
+
+**<https://connectly-omega.vercel.app>**
+
+<p align="center">
+  <a href="https://connectly-omega.vercel.app">
+    <img src="docs/home.jpg" alt="Connectly home page" width="100%">
+  </a>
+</p>
+
 ## ✨ Features
 
 | | |
