@@ -1,92 +1,94 @@
-# Connectly — video meeting starter
+<p align="center">
+  <img src="docs/banner.svg" alt="Connectly: great conversations start here" width="100%">
+</p>
 
-A JavaScript-first Next.js App Router starter for a Zoom-style meeting app using MongoDB Atlas, Better Auth (Google OAuth), and LiveKit.
+<p align="center">
+  <a href="https://connectly-omega.vercel.app"><b>🚀 Live demo</b></a> ·
+  <a href="#-features">Features</a> ·
+  <a href="#-run-locally">Run locally</a> ·
+  <a href="#-deploy-on-vercel">Deploy</a>
+</p>
 
-## Features
+<p align="center">
+  <img src="https://img.shields.io/badge/Next.js-15-000?logo=nextdotjs" alt="Next.js 15">
+  <img src="https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white" alt="React 19">
+  <img src="https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white" alt="MongoDB Atlas">
+  <img src="https://img.shields.io/badge/LiveKit-WebRTC-8b5cf6" alt="LiveKit">
+  <img src="https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
+</p>
 
-- Google sign-in, profile page, user dashboard, admin dashboard
-- Instant and scheduled meetings with agenda, invitee list and calendar export
-- LiveKit video, audio and screen sharing
-- Emoji reactions, raise hand, chat with emoji picker, shared whiteboard
-- Personal meeting notepad, screen recorder, PDF downloads
-- Calendar extension with alarm reminders (`calendar-extension/`)
-- Optional AI assistant (Groq or Gemini): per-user transcription, minutes in a chosen language, saved notes
+## ✨ Features
 
-## Admin and AI setup
+| | |
+|---|---|
+| 🎥 **Video meetings** | Instant or scheduled, with audio, video and screen sharing |
+| 💬 **In-call tools** | Chat, emoji reactions, raise hand and a shared whiteboard |
+| 🤖 **AI assistant** | Transcription and minutes, with your choice of Groq or Gemini |
+| 📅 **Scheduling** | Agenda, invitees, calendar export and a reminder extension |
+| 📝 **Notes and history** | Private notepad, saved notes, PDF downloads, deletable ended meetings |
+| 🛡️ **Accounts** | Google sign-in, profile, dashboard and admin panel |
 
-1. Add the new variables from `.env.example` to `.env.local`.
-2. `ADMIN_EMAILS`: the Google email(s) that can open `/admin`.
-3. AI: set `GROQ_API_KEY` or `GEMINI_API_KEY`. Without a key the assistant switch is disabled and everything else works.
-4. Run `npm run check` once to create the database indexes.
+## 🔄 How a meeting works
 
-While the assistant is on, that user's microphone audio is sent to the AI provider. Check the provider's data terms and tell your participants. AI transcripts can contain mistakes. Invitations are emailed when `SMTP_USER` and `SMTP_PASS` are set.
+```mermaid
+flowchart LR
+  A([Sign in with Google]) --> B[Create or schedule]
+  B --> C[Share the meeting ID]
+  C --> D{{Live room}}
+  D --> E[Chat · Whiteboard · Notes]
+  D --> F[AI transcript]
+  F --> G([Meeting minutes])
+```
 
-## Requirements
+## 🧰 Tech stack
 
-- Node.js 20.9+
-- MongoDB Atlas database and connection string
-- Google OAuth credentials
-- LiveKit Cloud project or self-hosted LiveKit server
+Next.js App Router, React, Tailwind CSS, Better Auth, MongoDB Atlas, LiveKit and Nodemailer.
 
-## Run locally
+## 🚀 Run locally
 
-1. Copy `.env.example` to `.env.local`.
-2. Fill in all secrets and connection values.
-3. In Google Cloud Console, configure an OAuth Web application. Add this authorized redirect URI:
+You need Node.js 20.9+, a MongoDB Atlas database, Google OAuth credentials and a LiveKit project.
 
-   `http://localhost:3000/api/auth/callback/google`
+```bash
+npm install
+cp .env.example .env.local   # then fill in the values
+npm run check                # creates the database indexes
+npm run dev
+```
 
-   Add your production callback too, for example `https://YOUR_DOMAIN/api/auth/callback/google`.
-4. In MongoDB Atlas, create a database user, allow your development IP, and copy the SRV connection string into `MONGODB_URI`.
-5. Create a LiveKit project and copy its WebSocket URL, API key, and API secret into `.env.local`.
-6. Install and start:
+Open <http://localhost:3000>. In Google Cloud Console, add this redirect URI:
+`http://localhost:3000/api/auth/callback/google`
 
-   ```bash
-   npm install
-   npm run dev
-   ```
+<details>
+<summary><b>🔑 Environment variables</b></summary>
 
-7. Open `http://localhost:3000`.
+| Variable | Purpose |
+|---|---|
+| `BETTER_AUTH_SECRET` | Random value, at least 32 characters |
+| `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL` | App origin, no trailing slash |
+| `MONGODB_URI`, `MONGODB_DB` | Database connection and name |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google sign-in |
+| `LIVEKIT_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET` | Video server |
+| `GROQ_API_KEY`, `GEMINI_API_KEY` | AI assistant (optional; set both to let users choose) |
+| `AI_PROVIDER` | Default model: `groq` or `gemini` |
+| `ADMIN_EMAILS` | Who can open `/admin` |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Email invitations (optional) |
 
-## Important environment variables
+Never commit `.env.local`.
 
-- `BETTER_AUTH_SECRET`: use a cryptographically random value of at least 32 characters.
-- `BETTER_AUTH_URL`: app origin, no trailing slash.
-- `NEXT_PUBLIC_APP_URL`: same app origin; this is public.
-- `MONGODB_URI`: Atlas connection string; never expose it to the browser.
-- `MONGODB_DB`: database name, defaults to `connectly`.
-- `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`: Google OAuth credentials.
-- `LIVEKIT_URL`: LiveKit WebSocket URL (`wss://...`).
-- `LIVEKIT_API_KEY` and `LIVEKIT_API_SECRET`: server-only credentials.
+</details>
 
-## Deployment
+## ☁️ Deploy on Vercel
 
-### Vercel (Next.js app)
+1. Import the repository into Vercel.
+2. Add the environment variables in Project Settings.
+3. Set both app URL variables to your HTTPS domain.
+4. Add `https://YOUR_DOMAIN/api/auth/callback/google` to Google OAuth.
+5. Deploy. Redeploy after changing any variable.
 
-- Import or deploy this project to Vercel.
-- Add every `.env.local` variable in Vercel Project Settings → Environment Variables.
-- Set `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` to the production HTTPS origin.
-- Add the production Google OAuth callback URI: `https://YOUR_DOMAIN/api/auth/callback/google`.
-- Redeploy after changing environment variables.
+## 🔒 Privacy note
 
-### MongoDB Atlas
+While the AI assistant is on, that user's microphone audio is sent to the chosen AI provider. Tell your participants, and remember that transcripts can contain mistakes.
 
-- Add the production deployment's outbound network access according to your Atlas network policy. Avoid `0.0.0.0/0` for production unless you understand the exposure.
-- Use a least-privilege database user and a dedicated database.
+---
 
-### LiveKit
-
-- Use LiveKit Cloud or a properly operated persistent LiveKit server.
-- Do not deploy the media server inside Vercel serverless functions.
-- Keep API key and secret only on the server. The `/api/livekit/token` route validates the signed-in user and verifies that the room exists before minting a token.
-
-## Current access model
-
-This initial version requires a signed-in Connectly account to create or join rooms. Meeting IDs are unguessable random codes. The API verifies a room exists before issuing a LiveKit token. A production release should add invitation/guest policies, meeting expiry, host moderation, participant audit records, abuse reporting, and rate limits.
-
-## Suggested next build stages
-
-1. Email reminders, waiting room, co-host permissions.
-2. Persistent chat, polls, breakout rooms.
-3. Recording with explicit consent and secure storage.
-4. Shared rate limiting and automated tests.
+<p align="center">Developed by <b>Joy Goswami Niloy</b></p>
